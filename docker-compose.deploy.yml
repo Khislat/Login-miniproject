@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: clinic-login-backend:latest
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./backend/.env
+    environment:
+      NODE_ENV: production
+    depends_on: []
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: clinic-login-frontend:latest
+    ports:
+      - "5173:80"
+    environment:
+      VITE_API_BASE_URL: http://backend:3000
+    depends_on:
+      - backend
+
